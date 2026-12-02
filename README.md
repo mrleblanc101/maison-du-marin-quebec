@@ -72,4 +72,22 @@ yarn preview
 bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Deployment
+
+The site is deployed to Cloudflare through its GitHub integration, with one
+static project per language (one locale per domain):
+
+| Domain                  | Locale | `SITE_LOCALE` |
+| ----------------------- | ------ | ------------- |
+| maisondumarinquebec.com | fr     | `fr`          |
+| quebecseamensclub.com   | en     | unset or `en` |
+
+Both projects build from the same repo with `pnpm generate` and serve
+`.output/public`. `SITE_LOCALE` decides which locale is prerendered and which
+domain is used for canonical and Open Graph URLs.
+
+To build a given locale locally:
+
+```bash
+SITE_LOCALE=fr pnpm generate
+```

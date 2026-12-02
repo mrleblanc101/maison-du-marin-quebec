@@ -1,4 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+// One locale per domain. The site is statically generated, so each domain
+// gets its own build: set SITE_LOCALE=fr for the French site (defaults to en).
+// At runtime the locale is resolved from the host; SITE_LOCALE only decides
+// which locale gets prerendered and which domain is used as the canonical base.
+const SITE_DOMAINS = {
+    fr: 'maisondumarinquebec.com',
+    en: 'quebecseamensclub.com',
+} as const
+const siteLocale = process.env.SITE_LOCALE === 'fr' ? 'fr' : 'en'
+const siteUrl = `https://${SITE_DOMAINS[siteLocale]}`
+
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     devtools: { enabled: true },
@@ -43,7 +55,14 @@ export default defineNuxtConfig({
 
     runtimeConfig: {
         public: {
-            gitShortSha: '0000000',
+            // Cloudflare builds expose the commit: Workers Builds as
+            // WORKERS_CI_COMMIT_SHA, Pages as CF_PAGES_COMMIT_SHA.
+            gitShortSha: (
+                process.env.WORKERS_CI_COMMIT_SHA ||
+                process.env.CF_PAGES_COMMIT_SHA ||
+                '0000000'
+            ).slice(0, 7),
+            siteUrl,
         },
     },
 
@@ -57,17 +76,25 @@ export default defineNuxtConfig({
     ],
 
     i18n: {
-        baseUrl: 'https://mrleblanc101.github.io',
+        baseUrl: siteUrl,
+        differentDomains: true,
+        strategy: 'no_prefix',
         locales: [
-            { code: 'fr', language: 'fr-CA', name: 'Français' },
-            { code: 'en', language: 'en-CA', name: 'English' },
+            {
+                code: 'fr',
+                language: 'fr-CA',
+                name: 'Français',
+                domain: SITE_DOMAINS.fr,
+            },
+            {
+                code: 'en',
+                language: 'en-CA',
+                name: 'English',
+                domain: SITE_DOMAINS.en,
+            },
         ],
-        defaultLocale: 'en',
-        strategy: 'prefix',
-        detectBrowserLanguage: {
-            useCookie: true,
-            redirectOn: 'root',
-        },
+        defaultLocale: siteLocale,
+        detectBrowserLanguage: false,
     },
 
     vite: {

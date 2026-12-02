@@ -3,11 +3,12 @@ const { t } = useI18n()
 
 const SITE_URL = import.meta.dev
     ? useRequestURL().origin
-    : 'https://mrleblanc101.github.io/maison-du-marin-quebec'
+    : useRuntimeConfig().public.siteUrl
 const OG_IMAGE = `${SITE_URL}/images/og-logo.jpg`
 
 // Auto-generated <html lang>, canonical link, and hreflang alternates for
-// every configured locale (fr at `/fr`, en at `/en`, per i18n.baseUrl above).
+// every configured locale (fr on maisondumarinquebec.com, en on
+// quebecseamensclub.com, per i18n.locales[].domain in nuxt.config).
 const localeHead = useLocaleHead({ lang: true, seo: true })
 useHead(localeHead)
 
