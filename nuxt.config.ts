@@ -75,6 +75,15 @@ export default defineNuxtConfig({
         '@nuxtjs/i18n',
     ],
 
+    scripts: {
+        registry: {
+            googleTagManager: {
+                id: 'GTM-WJZLB3NS',
+                trigger: 'onNuxtReady',
+            },
+        },
+    },
+
     i18n: {
         baseUrl: siteUrl,
         differentDomains: true,
