@@ -78,7 +78,7 @@ export default defineNuxtConfig({
     scripts: {
         registry: {
             googleTagManager: {
-                id: 'GTM-TLDCRHWX',
+                id: 'GTM-TSHSHKPP',
                 trigger: 'onNuxtReady',
             },
         },
